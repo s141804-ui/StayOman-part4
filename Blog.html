@@ -1,0 +1,150 @@
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
+    <title> StayOman Blog</title>
+    <script>
+
+    //season object constructor
+    function Season(season, places, events) {
+        this.season = season;
+        this.places = places;
+        this.events = events;
+    }
+
+    //Initial Data in array
+    var seasonData = [
+        new Season(
+            "Summer (March, April, May, Jun)",
+            "Alashkharaa, Masirah island, Musandam, Jebel Alkhder, Jebel Shams, Wadi Shab, Sur",
+            "Turtles watching (Ras Alhad), mountain hikes, beach trips"
+        ),
+        new Season(
+            "Summer (Julay, August, September)",
+            "Dhofar, Jebel Alkhder, Jebel Shams",
+            "Mountain hikes, Khareef Dhofar: waterfalls, green lands, festivals"
+        ),
+        new Season(
+            "Winter (October, November, December, January, February)",
+            "Muscat, Aldakhliyah, Sur, Alwahiiba sands (Badiyah)",
+            "Festivals, forts, national day celebration (November)"
+        )
+    ];
+
+    var editIndex = -1;
+
+    //function to display the data into table
+    function displaySeasons() {
+        var body = document.getElementById("tableBody");
+        body.innerHTML = "";
+
+        for (let i = 0; i < seasonData.length; i++) {
+            body.innerHTML += 
+                    "<tr><td>"+ seasonData[i].season+
+                    "</td><td>"+ seasonData[i].places+
+                    "</td><td>"+ seasonData[i].events+
+                    "</td></tr>";
+        }
+    }
+
+    //function to add new travel tip on the table and update the table
+    function saveRow() {
+        var s = document.getElementById("season").value;
+        var p = document.getElementById("places").value;
+        var e = document.getElementById("events").value;
+
+        if (s === "" || p === "" || e === "") {
+            alert("Please fill all fields.");
+            return;
+        }
+
+        if (editIndex >= 0) {
+            seasonData[editIndex].season = s;
+            seasonData[editIndex].places = p;
+            seasonData[editIndex].events = e;
+
+            editIndex = -1;
+            document.getElementById("saveBtn").textContent = "Add Row";
+
+        } else {
+            // add new row to tabel 
+            seasonData.push(new Season(s, p, e));
+        }
+
+        displaySeasons();
+
+        document.getElementById("season").value = "";
+        document.getElementById("places").value = "";
+        document.getElementById("events").value = "";
+    }
+
+   
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark "style="background-color: #8b5e3c;">
+            <div class="container-fluid">
+                <a class="navbar-brand align-items-center">
+                <img src="logo.png" alt="logo" width="40" height="40" class="me-2">
+                <span class="fw-bold">StayOman</span>
+                </a>
+                <ul class ="navbar-nav">
+                <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="allStays.html">all Stays</a></li>
+                <li class="nav-item"><a class="nav-link" href="addStay.html">Add your Stay</a></li>
+                <li class="nav-item"><a class="nav-link" href="review.html">Reviews</a></li>
+                <li class="nav-item"><a class="nav-link active" href="Blog.html">Travel tips</a></li>
+                <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculate.html">Calculate</a></li>
+                <li class="nav-item"><a class="nav-link" href="fun.html">Fun Page</a></li>
+                <li class="nav-item"><a class="nav-link disabled" href="details.html">Details</a></li>
+            </ul>
+        </nav>
+        </div>
+    </header>
+    <br/>
+    <div class="container mt-4 text-center">
+
+        <h2 class="fw-bold" style="color:#2b1704;">Travel Tips by Season</h2>
+
+        <table class="table table-bordered mt-4" style="border-collapse: collapse;width: 100%;background-color: #f7f5ef;border: none;">
+            <thead style="color:#4a3a2a; padding: 10px; background-color:#8b5e3c;">
+            <tr >
+                <th>Season</th>
+                <th>Best Places</th>
+                <th>Events & Activities</th>
+            </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+
+        <h4 class="mt-5" style="color:#2b1704;">Add / Edit Season</h4>
+
+        <input id="season" class="form-control mt-2" placeholder="Season">
+
+        <textarea id="places" rows="2" class="form-control mt-2" placeholder="Best places to visit"></textarea>
+
+        <textarea id="events" rows="2" class="form-control mt-2" placeholder="Events and activities"></textarea>
+
+        <button id="saveBtn" class="btn mt-3" style="background-color: #8b5e3c; color:#ffffff;" onclick="saveRow()">Add Row</button>
+
+    </div>
+    <script>
+        displaySeasons();
+    </script>
+
+    <footer class="text-white text-center mt-5" style="background-color: #8b5e3c;">
+    <p class="mb-1"> 2025 StayOman — All Rights Reserved</p>
+    <div>Follow us:
+        <a href="#" class="text-white ms-2">Instagram</a> |
+        <a href="#" class="text-white ms-2">Twitter</a>
+    </div>
+    </footer>
+</body>

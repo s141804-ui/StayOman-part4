@@ -1,0 +1,135 @@
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 ">
+    <title> StayOman Add Stay</title>
+        <script type="text/javascript">
+            function validateStay() {
+
+                var name = document.getElementById("name").value;
+                var location = document.getElementById("location").value;
+                var facilities = document.getElementById("facilities").value;
+                var price = document.getElementById("price").value;
+                var phone = document.getElementById("phone").value;
+
+                var valid = true;
+
+                if (name == "" || !/^[A-Za-z ]+$/.test(name)) {
+                    document.getElementById("nameErr").innerHTML = "Enter valid stay name (letters only)";
+                    valid = false;
+                } 
+
+                
+                if (location == "") {
+                    document.getElementById("locationErr").innerHTML = "Please select a location";
+                    valid = false;
+                } 
+
+                
+                if (facilities == "" || facilities.length < 1) {
+                    document.getElementById("facilitiesErr").innerHTML = "Facilities must be at least 5 characters";
+                    valid = false;
+                } 
+
+                if (price == "" || price <= 0) {
+                    document.getElementById("priceErr").innerHTML = "Price must be a number greater than 0";
+                    valid = false;
+                }
+
+                var phonePattern = /^[972][0-9]{7}$/;
+                if (!phonePattern.test(phone)) {
+                    document.getElementById("phoneErr").innerHTML="Phone must start with 9,2,7 and be exactly 8 digits.";
+                    valid=false;
+                }
+
+
+                return valid;
+            }
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #8b5e3c;">
+            <div class="container-fluid">
+                <a class="navbar-brand align-items-center">
+                <img src="logo.png" alt="logo" width="40" height="40" class="me-2">
+                <span class="fw-bold">StayOman</span>
+                </a>
+                <ul class ="navbar-nav">
+                <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link " href="aboutUs.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="allStays.html">all Stays</a></li>
+                <li class="nav-item"><a class="nav-link active" href="addStay.html">Add your Stay</a></li>
+                <li class="nav-item"><a class="nav-link" href="review.html">Reviews</a></li>
+                <li class="nav-item"><a class="nav-link" href="Blog.html">Travel tips</a></li>
+                <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+                <li class="nav-item"><a class="nav-link" href="calculate.html">Calculate</a></li>
+                <li class="nav-item"><a class="nav-link" href="fun.html">Fun Page</a></li>
+                <li class="nav-item"><a class="nav-link disabled" href="details.html">Details</a></li>
+            </ul>
+        </nav>
+        </div>
+    </header>
+    <br/>
+    <br/>
+    <br/>
+
+    <section class="container mt-4 text-center" style=" background-color: #ffffff; border: 2px solid #5f8b54;  padding: 20px; width: 60%; margin: auto; border-radius: 8px;">
+         <form action = "addstay.php" method="post" onsubmit="return validateStay();" style="color:  #4a3a2a">
+            <label class="form-label mt-3">Rest house name:</label>
+            <input type="text" name="stay_name" id="name" class="form-control">
+            <span id="nameErr" style="color:red"></span>
+            <br/><br/>
+            <label class="form-label">Location(governorate)</label>
+            <select name="location" id="location">
+                <option>Muscat</option>
+                <option>Aldakhiliyah</option>
+                <option>Dhofar</option>
+                <option>Alburaimi</option>
+                <option>Alsharqiyah North</option>
+                <option>Alsharqiyah south</option>
+                <option>AlDhahirah</option>
+                <option>AlBatinah North</option>
+                <option>AlBatinah south</option>
+                <option>Musandam</option>
+                <option>AlWusta</option>
+            </select>
+            <span id="locationErr" style="color:red"></span>
+            <br/><br/>
+            <label class="form-label">Facilities:</label><br/>
+            <textarea name="Facilities" id="facilities" rows="3" cols="50" ></textarea><br>
+            <span id="facilitiesErr" style="color:red"></span>
+            <br/><br/>
+            <label class="form-label">Others:</label>
+            <input class="form-check-input" type="checkbox" name="Others" value="pool">Swimming pool
+            <input class="form-check-input"type="checkbox" name="Others" value="wi-fi">Wi-Fi
+            <input class="form-check-input"type="checkbox" name="Others" value="parking">Parking<br/><br/>
+            <label class="form-label">Price per night</label>
+            <input class="form-control"type="number" name="price" id="price" min="10">
+            <span id="priceErr" style="color:red"></span>
+            <br/><br/>
+            <label class="form-label">Contact number:</label>
+            <input class="form-control"type="text" name="contact" id="phone"><br/><br/>
+            <span id="phoneErr" style="color:red"></span>
+            <br/><br/>
+            <label class="form-label">social media links</label>
+            <input class="form-control" type="text" name="links" ><br/><br/>
+            <div class="valid-feedback">Valid.</div>
+            <div class="invalid-feedback">Please fill out this field.</div>
+            <br/><br/>
+            <button class="btn mt-3" style="background-color: #5f8b54; color:#ffffff;">Submit</button><br/><br/>
+         </form>
+    </section>
+   <footer class="text-white text-center mt-5" style="background-color: #8b5e3c;">
+    <p class="mb-1"> 2025 StayOman — All Rights Reserved</p>
+    <div>Follow us:
+        <a href="#" class="text-white ms-2">Instagram</a> |
+        <a href="#" class="text-white ms-2">Twitter</a>
+    </div>
+    </footer>
+</body>
